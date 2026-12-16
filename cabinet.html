@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Кабинет руководства · Следственное управление</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.55 system-ui, sans-serif; color: #172a3d; background: #edf2f5; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.15rem; }
+    main { width: min(100%, 34rem); background: #fff; border: 1px solid #d5e0e7; border-radius: 1rem; padding: clamp(1.3rem, 5vw, 2.4rem); box-shadow: 0 16px 48px #13273a13; }
+    .mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .65rem; background: #132d40; color: #cff2e6; font-weight: 780; }
+    p { margin: .55rem 0 0; color: #41576a; }
+    .context { text-transform: uppercase; letter-spacing: .11em; font-weight: 720; font-size: .84rem; margin-top: 1.35rem; }
+    h1 { margin: .35rem 0 .65rem; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.05em; }
+    a { color: #075d56; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #2bb4a7; outline-offset: 3px; }
+    .owner { padding-top: 1rem; margin-top: 1.25rem; border-top: 1px solid #dbe3e9; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">СУ</div>
+    <p class="context">Следственное управление</p>
+    <h1>Кабинет руководства</h1>
+    <p id="status" role="status">Откройте полную ссылку, полученную от руководителя проекта.</p>
+    <p class="owner"><a href="https://rp-intake-desk.danatramp075.chatgpt.site/admin">Вход владельца через ChatGPT</a></p>
+  </main>
+  <script>
+    const key = location.hash.slice(1);
+    if (/^[A-Za-z0-9_-]{43}$/.test(key)) {
+      document.getElementById('status').textContent = 'Открываем кабинет руководства…';
+      location.replace('https://rp-intake-desk.danatramp075.chatgpt.site/team#' + key);
+    }
+  </script>
+</body>
+</html>
