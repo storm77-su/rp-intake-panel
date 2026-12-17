@@ -1,25 +1,58 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="refresh" content="0;url=https://rp-intake-desk.danatramp075.chatgpt.site/">
-  <title>Приём заявок · Следственное управление</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font: 16px/1.55 system-ui, sans-serif; color: #172a3d; background: #edf2f5; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.15rem; }
-    main { width: min(100%, 33rem); background: #fff; border: 1px solid #d5e0e7; border-radius: 1rem; padding: clamp(1.3rem, 5vw, 2.4rem); box-shadow: 0 16px 48px #13273a13; }
-    h1 { margin: 0 0 .65rem; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; letter-spacing: -.05em; }
-    a { color: #075d56; text-underline-offset: .22em; }
-    a:focus-visible { outline: 3px solid #2bb4a7; outline-offset: 3px; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Приём заявок</h1>
-    <p>Открываем анкету кандидата Следственного управления.</p>
-    <a href="https://rp-intake-desk.danatramp075.chatgpt.site/">Открыть анкету кандидата</a>
-  </main>
-</body>
-</html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета кандидата · Приём заявок</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https://rp-intake-desk.danatramp075.chatgpt.site; form-action 'none'; base-uri 'none'">
+<script src="./intake-form.js" defer></script><link rel="stylesheet" href="./intake-form.css">
+
+</head><body class="intake-page">
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="./"><span class="mark" aria-hidden="true">СУ</span><span>Приём заявок</span></a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner"><div class="hero-copy">
+<p class="eyebrow">Кадровый приём</p><h1>Следственное управление</h1>
+<p>Заполните анкету для вступления в подразделение. По итогам рассмотрения с вами свяжутся в Discord.</p>
+</div></div></section>
+<div class="wrap content">
+<section class="panel form-panel" aria-labelledby="application-title">
+<div class="panel-heading"><h2 id="application-title">Анкета кандидата</h2><p>Заполните сведения о персонаже и опыте службы. Скриншот можно приложить по желанию.</p></div>
+
+<div class="error-box" id="form-messages" role="alert" tabindex="-1" hidden></div>
+<noscript><p>Для отправки заявки включите JavaScript в браузере.</p></noscript>
+<form id="candidate-form" method="post" data-endpoint="https://rp-intake-desk.danatramp075.chatgpt.site/api/applications">
+<input type="hidden" name="id" value="">
+<div class="banner-field" aria-hidden="true"><label>Оставьте пустым <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="field"><label for="nickname">Игровой ник и статический ID</label><input type="text" id="nickname" name="nickname" required maxlength="120" placeholder="Nick_Name / 12345" value=""></div>
+<div class="field"><label for="discord">Тег в Discord</label><input type="text" id="discord" name="discord" required maxlength="80" placeholder="@username" value=""></div>
+<fieldset><legend>Текущий ранг в игре и скриншот статистики</legend><div class="two">
+<div class="field"><label for="rank">Игровой ранг</label><input type="text" id="rank" name="rank" required maxlength="120" placeholder="Например, ранг 7" value=""></div>
+<div class="field"><label for="screenshot">Ссылка на скриншот (необязательно)</label><input type="text" id="screenshot" name="screenshot" maxlength="600" placeholder="https://…" inputmode="url" value=""></div>
+</div></fieldset>
+<div class="field"><label for="experience">Игровой опыт в силовых структурах / CID / СУ</label><small id="help-experience">Укажите проекты, подразделения, должности и срок службы. Опишите свои обязанности и приведите 1–2 примера игровых дел или задач. Если опыта нет, расскажите о навыках, которые пригодятся в управлении.</small><textarea id="experience" name="experience" required maxlength="2200" aria-describedby="help-experience"></textarea></div>
+<div class="field"><label for="availability">Суточный онлайн и часовой пояс от МСК</label><input type="text" id="availability" name="availability" required maxlength="160" placeholder="Например, 3–4 часа · МСК+2" value=""></div>
+<div class="field"><label class="consent"><input type="checkbox" name="consent" value="yes" required>
+<span>Обязуюсь соблюдать конфиденциальность состава и дел игрового отдела.</span></label></div>
+<div class="form-actions"><button class="button" type="submit" disabled>Отправить заявку</button></div>
+</form>
+<section id="form-confirmation" role="status" tabindex="-1" hidden>
+<h3>Заявка отправлена</h3><p>Сохраните номер заявки. Если потребуется уточнение, команда напишет вам в Discord.</p>
+<span class="reference"></span>
+</section>
+</section>
+<aside class="intake-aside"><section class="panel aside"><h2>Требования к заявке</h2>
+<ul><li>Укажите актуальный тег Discord, по которому с вами можно связаться.</li>
+<li>Если прикладываете игровую статистику, укажите доступную по ссылке страницу.</li>
+<li>Заполняйте анкету от имени персонажа. Для связи нужен только Discord.</li></ul>
+<p class="privacy">Анкеты видит команда, которая рассматривает кандидатов.</p></section>
+<section class="panel aside archive" aria-labelledby="archive-title"><h2 id="archive-title">Архивные фотографии</h2>
+<figure class="reference-photo">
+<img src="./lubyanka-facade.jpg" width="960" height="600" loading="lazy" alt="Фасад здания ФСБ России на Лубянской площади">
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:Lubyanka_Building.jpg" target="_blank" rel="noopener noreferrer">Фото · A.Savin</a><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption>
+</figure>
+<figure class="reference-photo">
+<img src="./lubyanka-entrance.jpg" width="960" height="1445" loading="lazy" alt="Вход в здание ФСБ России на Лубянке с ведомственной вывеской">
+<figcaption><a href="https://commons.wikimedia.org/wiki/File:2019-07-25-3031-Moscow-Lubyanka-building-entrance.jpg" target="_blank" rel="noopener noreferrer">Фото · Don-vip</a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+</figure></section></aside>
+</div></main>
+</body></html>
