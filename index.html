@@ -2,8 +2,8 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Анкета кандидата · Приём заявок</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https://rp-intake-desk.danatramp075.chatgpt.site; form-action 'none'; base-uri 'none'">
-<script src="./intake-form.js?v=f5e8151e05f6" defer></script><link rel="stylesheet" href="./intake-form.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https://rp-intake-desk.danatramp075.chatgpt.site; form-action https://rp-intake-desk.danatramp075.chatgpt.site; frame-src https://rp-intake-desk.danatramp075.chatgpt.site; base-uri 'none'">
+<script src="./intake-form.js?v=f413fcef298c" defer></script><link rel="stylesheet" href="./intake-form.css">
 
 </head><body class="intake-page">
 <header class="site-header"><div class="wrap header-inner">
@@ -20,7 +20,7 @@
 
 <div class="error-box" id="form-messages" role="alert" tabindex="-1" hidden></div>
 <noscript><p>Для отправки заявки включите JavaScript в браузере.</p></noscript>
-<form id="candidate-form" method="post" data-endpoint="https://rp-intake-desk.danatramp075.chatgpt.site/api/applications">
+<form id="candidate-form" method="post" data-endpoint="https://rp-intake-desk.danatramp075.chatgpt.site/api/applications" data-receiver="https://rp-intake-desk.danatramp075.chatgpt.site/applications/receive">
 <input type="hidden" name="id" value="">
 <div class="banner-field" aria-hidden="true"><label>Оставьте пустым <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="field"><label for="nickname">Игровой ник и статический ID</label><input type="text" id="nickname" name="nickname" required maxlength="120" placeholder="Nick_Name / 12345" value=""></div>
